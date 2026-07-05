@@ -43,8 +43,18 @@ async def landing_page():
     return FileResponse("index.html")
 
 
+@app.get("/index.html")
+async def landing_page_html():
+    return FileResponse("index.html")
+
+
 @app.get("/cake")
 async def cake_page():
+    return FileResponse("cake.html")
+
+
+@app.get("/cake.html")
+async def cake_page_html():
     return FileResponse("cake.html")
 
 
