@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweet Layers Cake Shop</title>
+  <style>
+    :root {
+      --dark: #26215C;
+      --mid: #3C3489;
+      --accent: #7F77DD;
+      --light: #EEEDFE;
+      --white: #FFFFFF;
+      --ink: #17152F;
+      --muted: #5F5A85;
+      --line: #D9D6FA;
+      --green: #227A49;
+      --green-light: #E8F5EE;
+      --blue: #246BA8;
+      --blue-light: #E8F1FA;
+      --error: #A82E3B;
+      --berry: #A83E68;
+      --rose: #FFF3F7;
+      --butter: #FFE8A3;
+      --cocoa: #5C3428;
+      --mint: #DDF3E7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #FAF8FF;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .nav-inner,
+    .page {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand,
+    .nav-link {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      position: relative;
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      background: var(--rose);
+      color: var(--berry);
+      flex: 0 0 auto;
+    }
+
+    .cake-logo {
+      position: absolute;
+      left: 7px;
+      bottom: 6px;
+      width: 16px;
+      height: 10px;
+      border-radius: 3px 3px 4px 4px;
+      background: var(--berry);
+    }
+
+    .cake-logo::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: -5px;
+      height: 6px;
+      border: 1px solid var(--berry);
+      border-radius: 6px 6px 3px 3px;
+      background: var(--butter);
+    }
+
+    .cake-logo::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 4px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--rose);
+    }
+
+    .cake-candle {
+      position: absolute;
+      left: 7px;
+      top: -12px;
+      width: 3px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .cake-candle::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: -5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50% 50% 50% 0;
+      background: var(--butter);
+      transform: rotate(-45deg);
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(460px, 1fr);
+      gap: 24px;
+      padding: 32px 0;
+      align-items: start;
+    }
+
+    .demo-intro {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(420px, 1fr);
+      gap: 0;
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      display: grid;
+      align-content: center;
+    }
+
+    .eyebrow {
+      color: var(--mid);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .demo-intro h1 {
+      max-width: 720px;
+      margin-bottom: 10px;
+    }
+
+    .demo-note {
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--rose);
+      color: var(--mid);
+      font-weight: 700;
+      padding: 14px 16px;
+      max-width: 520px;
+      margin-top: 24px;
+    }
+
+    .hero-media {
+      min-height: 390px;
+      background: var(--rose);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .route-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .route-step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--dark);
+      min-height: 54px;
+      padding: 10px 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .menu-section,
+    .chat-widget {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .menu-section {
+      padding: 20px;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      color: var(--dark);
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 0;
+      margin-bottom: 10px;
+    }
+
+    .lede {
+      color: var(--muted);
+      margin-bottom: 0;
+      max-width: 620px;
+    }
+
+    .menu-section h2 {
+      color: var(--dark);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .menu-count {
+      flex: 0 0 auto;
+      color: var(--mid);
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 7px 12px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cake-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0;
+      min-height: 238px;
+      position: relative;
+      display: grid;
+      grid-template-rows: 118px 1fr;
+      background: #FFFEFC;
+      overflow: hidden;
+    }
+
+    .cake-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: var(--cake-accent, var(--accent));
+    }
+
+    .cake-card.has-badge {
+      padding-top: 0;
+    }
+
+    .cake-photo {
+      position: relative;
+      min-height: 118px;
+      margin: 0;
+      background: var(--rose);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .cake-photo img {
+      display: block;
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      object-position: var(--cake-crop, center);
+    }
+
+    .cake-art {
+      position: relative;
+      display: grid;
+      place-items: end center;
+      min-height: 118px;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.9) 0 18px, transparent 19px),
+        radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.55) 0 14px, transparent 15px),
+        linear-gradient(135deg, var(--cake-bg, var(--rose)), #FFFEFC);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cake-plate {
+      position: absolute;
+      bottom: 17px;
+      width: 104px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(38, 33, 92, 0.14);
+    }
+
+    .cake-body {
+      position: absolute;
+      bottom: 24px;
+      width: 82px;
+      height: 44px;
+      border-radius: 10px 10px 7px 7px;
+      background: var(--cake-accent, var(--accent));
+      border: 2px solid rgba(38, 33, 92, 0.12);
+      overflow: hidden;
+    }
+
+    .cake-body::before,
+    .cake-body::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: var(--cake-cream, #FFF3F7);
+    }
+
+    .cake-body::before {
+      top: 12px;
+    }
+
+    .cake-body::after {
+      top: 29px;
+    }
+
+    .cake-top {
+      position: absolute;
+      bottom: 64px;
+      width: 86px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--cake-top, var(--butter));
+      border: 2px solid rgba(38, 33, 92, 0.12);
+    }
+
+    .cake-topping {
+      position: absolute;
+      bottom: 79px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--cake-topping, var(--berry));
+    }
+
+    .cake-topping::before,
+    .cake-topping::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cake-topping, var(--berry));
+    }
+
+    .cake-topping::before {
+      left: -20px;
+    }
+
+    .cake-topping::after {
+      right: -20px;
+    }
+
+    .cake-info {
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 15px;
+      min-height: 120px;
+    }
+
+    .cake-card h2 {
+      color: var(--dark);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      padding-left: 2px;
+    }
+
+    .price {
+      color: var(--berry);
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .sizes {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .gf-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--green);
+      background: var(--mint);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .chat-widget {
+      height: min(760px, calc(100vh - 96px));
+      min-height: 620px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      overflow: hidden;
+      position: sticky;
+      top: 16px;
+    }
+
+    .chat-header {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--dark);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .chat-subtitle {
+      color: var(--light);
+      font-size: 0.84rem;
+      margin-top: 2px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--light);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #68D391;
+    }
+
+    .messages {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--white);
+    }
+
+    .prompt-panel {
+      border-bottom: 1px solid var(--line);
+      background: #FFFEFC;
+      padding: 14px 16px;
+    }
+
+    .prompt-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .prompt-chip {
+      min-height: 34px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--dark);
+      padding: 0 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .message {
+      max-width: 86%;
+      display: grid;
+      gap: 6px;
+    }
+
+    .message.user {
+      align-self: end;
+    }
+
+    .bubble {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .user .bubble {
+      color: var(--white);
+      background: var(--mid);
+      border-color: var(--mid);
+    }
+
+    .bot .bubble {
+      color: var(--ink);
+      background: var(--rose);
+    }
+
+    .agent-badge {
+      justify-self: start;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .agent-badge.sales {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .agent-badge.support {
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .route-line {
+      justify-self: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--muted);
+      font-family: "Courier New", monospace;
+      font-size: 0.76rem;
+      padding: 6px 8px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .typing {
+      display: none;
+      padding: 0 18px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .typing.active {
+      display: block;
+    }
+
+    .chat-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      background: #FFFEFC;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0 12px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    input:focus {
+      outline: 3px solid var(--line);
+    }
+
+    button {
+      min-height: 46px;
+      border: 2px solid var(--dark);
+      border-radius: 8px;
+      padding: 0 18px;
+      background: var(--dark);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 1040px) {
+      .page,
+      .demo-intro,
+      .route-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-widget {
+        position: static;
+        height: 680px;
+      }
+
+      .demo-note {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 20px, 1240px);
+        padding: 20px 0;
+      }
+
+      .menu-section {
+        padding: 18px;
+      }
+
+      .menu-header {
+        display: block;
+      }
+
+      .menu-count {
+        display: inline-flex;
+        margin-top: 14px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-widget {
+        min-height: 620px;
+        height: calc(100vh - 104px);
+      }
+
+      .chat-form {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand"><span class="brand-mark" aria-hidden="true"><span class="cake-logo"><span class="cake-candle"></span></span></span>Sweet Layers</a>
+      <a class="nav-link" href="index.html">Project overview</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="demo-intro" aria-labelledby="demo-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Live MCP demo</p>
+        <h1 id="demo-title">Sweet Layers cake shop assistant</h1>
+        <p class="lede">A polished storefront demo for showing how AI agents route customer questions and use MCP tools for menu and order data.</p>
+        <div class="demo-note">Under the bakery UI: triage agent -> specialist agent -> MCP tool -> answer from real data.</div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/sweet-layers-bakery.png" alt="Elegant bakery display with layered cakes">
+      </div>
+    </section>
+
+    <div class="route-strip" aria-label="Live architecture route">
+      <div class="route-step">Customer message</div>
+      <div class="route-step">Triage agent</div>
+      <div class="route-step">Sales or support</div>
+      <div class="route-step">MCP tool call</div>
+      <div class="route-step">Answer from real data</div>
+    </div>
+
+    <section class="menu-section" aria-labelledby="menu-title">
+      <div class="menu-header">
+        <div>
+          <h2 id="menu-title">Menu of Sweet Layers</h2>
+        </div>
+        <span class="menu-count">12 cakes</span>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <aside class="chat-widget" aria-label="Sweet Layers chat">
+      <header class="chat-header">
+        <div>
+          <div class="chat-title">Sweet Layers Assistant</div>
+          <div class="chat-subtitle">Watch the agent route and MCP tool used</div>
+        </div>
+        <div class="status"><span class="status-dot"></span>Online</div>
+      </header>
+      <div class="prompt-panel">
+        <div class="prompt-label">Try a question that triggers a tool call</div>
+        <div class="prompt-chips">
+          <button class="prompt-chip" type="button" data-prompt="Which cakes are gluten free?">Gluten free cakes</button>
+          <button class="prompt-chip" type="button" data-prompt="How much is the tiramisu cake?">Menu prices</button>
+          <button class="prompt-chip" type="button" data-prompt="Where is order ORD001?">Check ORD001</button>
+          <button class="prompt-chip" type="button" data-prompt="Is ORD003 ready for pickup?">Check ORD003</button>
+        </div>
+      </div>
+      <div class="messages" id="messages">
+        <div class="message bot">
+          <span class="agent-badge sales">Routed to Sales agent</span>
+          <span class="route-line">Triage -> Sales agent -> MCP: get_menu()</span>
+          <div class="bubble">Hi, welcome to Sweet Layers. Ask me about cakes, prices, gluten free options, or an order number like ORD001.</div>
+        </div>
+      </div>
+      <div class="typing" id="typing">Assistant is routing your message...</div>
+      <form class="chat-form" id="chatForm">
+        <input id="messageInput" name="message" autocomplete="off" placeholder="Ask about cakes or orders" required>
+        <button id="sendButton" type="submit">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <script>
+    window.SWEET_LAYERS_API_URL = window.SWEET_LAYERS_API_URL || "";
+
+    const cakes = [
+      { name: "Chocolate cake", price: "$35", sizes: ["6 inch", "8 inch", "10 inch"], glutenFree: false, accent: "#6B3A2E", image: "assets/menu/chocolate.png" },
+      { name: "Vanilla cake", price: "$30", sizes: ["6 inch", "8 inch", "10 inch"], glutenFree: false, accent: "#F0C56B", image: "assets/menu/vanilla.png" },
+      { name: "Carrot cake", price: "$32", sizes: ["6 inch", "8 inch"], glutenFree: true, accent: "#D98245", image: "assets/menu/carrot.png" },
+      { name: "Red velvet cake", price: "$38", sizes: ["6 inch", "8 inch", "10 inch"], glutenFree: false, accent: "#B8324A", image: "assets/menu/red-velvet.png" },
+      { name: "Lemon cake", price: "$33", sizes: ["6 inch", "8 inch", "10 inch"], glutenFree: false, accent: "#E5C84B", image: "assets/menu/lemon.png" },
+      { name: "Strawberry cake", price: "$36", sizes: ["6 inch", "8 inch"], glutenFree: false, accent: "#D85B7F", image: "assets/menu/strawberry.png" },
+      { name: "Matcha cake", price: "$40", sizes: ["6 inch", "8 inch"], glutenFree: false, accent: "#6C8C4A", image: "assets/menu/matcha.png" },
+      { name: "Banana cake", price: "$28", sizes: ["6 inch", "8 inch", "10 inch"], glutenFree: true, accent: "#E7B84D", image: "assets/menu/banana.png" },
+      { name: "Black forest cake", price: "$42", sizes: ["8 inch", "10 inch"], glutenFree: false, accent: "#4B2C34", image: "assets/menu/black-forest.png" },
+      { name: "Cheesecake", price: "$45", sizes: ["6 inch", "8 inch"], glutenFree: true, accent: "#E8D49A", image: "assets/menu/cheesecake.png" },
+      { name: "Coconut cake", price: "$34", sizes: ["6 inch", "8 inch", "10 inch"], glutenFree: false, accent: "#9FD3C7", image: "assets/menu/coconut.png" },
+      { name: "Tiramisu cake", price: "$48", sizes: ["6 inch", "8 inch"], glutenFree: false, accent: "#A7795A", image: "assets/menu/tiramisu.png" }
+    ];
+
+    const menuGrid = document.querySelector("#menuGrid");
+    const messages = document.querySelector("#messages");
+    const form = document.querySelector("#chatForm");
+    const input = document.querySelector("#messageInput");
+    const sendButton = document.querySelector("#sendButton");
+    const typing = document.querySelector("#typing");
+    const promptChips = document.querySelectorAll(".prompt-chip");
+
+    function getApiBaseUrl() {
+      if (window.SWEET_LAYERS_API_URL) {
+        return window.SWEET_LAYERS_API_URL.replace(/\/$/, "");
+      }
+
+      const isLocalFile = window.location.protocol === "file:";
+      const isLocalHost = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+
+      if (isLocalFile || isLocalHost) {
+        return "http://localhost:8000";
+      }
+
+      return window.location.origin;
+    }
+
+    function renderMenu() {
+      menuGrid.innerHTML = cakes.map((cake) => `
+        <article class="cake-card ${cake.glutenFree ? "has-badge" : ""}" style="--cake-accent: ${cake.accent}">
+          ${cake.glutenFree ? '<span class="gf-badge">Gluten free</span>' : ""}
+          <figure class="cake-photo">
+            <img src="${cake.image}" alt="${cake.name}">
+          </figure>
+          <div class="cake-info">
+            <div>
+              <h2>${cake.name}</h2>
+              <div class="price">${cake.price}</div>
+            </div>
+            <p class="sizes">${cake.sizes.join(", ")}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function getRouteLabel(agent, userText = "") {
+      if (agent === "support") {
+        const orderMatch = userText.toUpperCase().match(/ORD\d+/);
+        const orderId = orderMatch ? orderMatch[0] : "order_id";
+        return `Triage -> Support agent -> MCP: get_order_status(${orderId})`;
+      }
+
+      return "Triage -> Sales agent -> MCP: get_menu()";
+    }
+
+    function addMessage(text, type, agent, routeSource = "") {
+      const message = document.createElement("div");
+      message.className = `message ${type}`;
+
+      if (type === "bot") {
+        const badge = document.createElement("span");
+        badge.className = `agent-badge ${agent}`;
+        badge.textContent = agent === "support" ? "Routed to Support agent" : "Routed to Sales agent";
+        message.appendChild(badge);
+
+        const route = document.createElement("span");
+        route.className = "route-line";
+        route.textContent = getRouteLabel(agent, routeSource);
+        message.appendChild(route);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      message.appendChild(bubble);
+
+      messages.appendChild(message);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function sendMessage(message) {
+      const response = await fetch(`${getApiBaseUrl()}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+
+      if (!response.ok) {
+        throw new Error("Chat request failed");
+      }
+
+      return response.json();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage(message, "user");
+      input.value = "";
+      input.focus();
+      sendButton.disabled = true;
+      typing.classList.add("active");
+
+      try {
+        const data = await sendMessage(message);
+        addMessage(data.reply, "bot", data.agent, message);
+      } catch (error) {
+        addMessage("I could not reach the Sweet Layers backend. Please check that the FastAPI server is running.", "bot", "support");
+      } finally {
+        sendButton.disabled = false;
+        typing.classList.remove("active");
+      }
+    });
+
+    promptChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        input.value = chip.dataset.prompt;
+        input.focus();
+      });
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
