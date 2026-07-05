@@ -43,6 +43,11 @@ async def landing_page():
     return FileResponse("index.html")
 
 
+@app.get("/index")
+async def landing_page_clean():
+    return FileResponse("index.html")
+
+
 @app.get("/index.html")
 async def landing_page_html():
     return FileResponse("index.html")
